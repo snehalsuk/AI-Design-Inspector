@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "AI Design Inspector",
+  "version": "0.1.0",
+  "description": "Inspect colors and design systems, generate palettes, and export Tailwind config.",
+  "action": {
+    "default_title": "AI Design Inspector",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/midcolor.png",
+      "32": "icons/midcolor.png",
+      "48": "icons/midcolor.png",
+      "128": "icons/midcolor.png"
+    }
+  },
+  "icons": {
+    "16": "icons/midcolor.png",
+    "32": "icons/midcolor.png",
+    "48": "icons/midcolor.png",
+    "128": "icons/midcolor.png"
+  },
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "webRequest",
+    "debugger"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; style-src 'self' 'unsafe-inline';"
+  },
+  "devtools_page": "devtools.html"
+}
